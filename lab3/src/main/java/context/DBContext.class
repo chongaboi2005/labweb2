@@ -1,0 +1,41 @@
+// Source code is decompiled from a .class file using FernFlower decompiler (from Intellij IDEA).
+package context;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+
+public class DBContext {
+   private final String SERVER = "127.0.0.1";
+   private final String PORT = "3306";
+   private final String DATABASE = "appdb";
+   private final String USER = "root";
+   private final String PASSWORD = "Vietnam@123";
+
+   public DBContext() {
+   }
+
+   public Connection getConnection() {
+      Connection var1 = null;
+
+      try {
+         Class.forName("com.mysql.cj.jdbc.Driver");
+         String var2 = "jdbc:mysql://127.0.0.1:3306/appdb?useSSL=false&serverTimezone=Asia/Ho_Chi_Minh&allowPublicKeyRetrieval=true";
+         var1 = DriverManager.getConnection(var2, "root", "Vietnam@123");
+      } catch (SQLException | ClassNotFoundException var3) {
+         ((Exception)var3).printStackTrace();
+      }
+
+      return var1;
+   }
+
+   public static void main(String[] var0) {
+      DBContext var1 = new DBContext();
+      if (var1.getConnection() != null) {
+         System.out.println("Kết nối MySQL thành công!");
+      } else {
+         System.out.println("Kết nối MySQL thất bại!");
+      }
+
+   }
+}
